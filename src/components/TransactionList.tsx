@@ -6,6 +6,7 @@ import { Transaction } from '@/lib/types';
 
 type Props = {
   limit?: number;
+  dateFiltered?: boolean;
   filter?: {
     search?: string;
     category?: string;
@@ -17,11 +18,11 @@ type Props = {
   onEdit?: (t: Transaction) => void;
 };
 
-const TransactionList = ({ limit, filter, onEdit }: Props) => {
-  const { transactions, deleteTransaction, cs } = useAppData();
+const TransactionList = ({ limit, dateFiltered, filter, onEdit }: Props) => {
+  const { transactions, filteredTransactions, deleteTransaction, cs } = useAppData();
   const [swipedId, setSwipedId] = useState<string | null>(null);
 
-  let items = [...transactions];
+  let items = [...(dateFiltered ? filteredTransactions : transactions)];
 
   if (filter) {
     if (filter.search) {

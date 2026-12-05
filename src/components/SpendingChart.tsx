@@ -7,7 +7,7 @@ import { PieChart as PieIcon } from 'lucide-react';
 
 // Income vs Expense মাসিক চার্ট (রিয়েল ডাটা থেকে ক্যালকুলেট করা)
 const SpendingChart = () => {
-  const { transactions, cs } = useAppData();
+  const { filteredTransactions, dateRange, cs } = useAppData();
 
   // গত ৬ মাসের ডাইনামিক হিসাব
   const monthlyData = useMemo(() => {
@@ -20,20 +20,20 @@ const SpendingChart = () => {
       const monthLabel = monthNames[d.getMonth()];
       const yearMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
 
-      const income = transactions
+      const income = filteredTransactions
         .filter(t => t.type === 'income' && t.date.startsWith(yearMonth))
         .reduce((sum, t) => sum + t.amount, 0);
 
-      const expense = transactions
+      const expense = filteredTransactions
         .filter(t => t.type === 'expense' && t.date.startsWith(yearMonth))
         .reduce((sum, t) => sum + t.amount, 0);
 
       result.push({ month: monthLabel, income, expense });
     }
     return result;
-  }, [transactions]);
+  }, [filteredTransactions]);
 
-  const hasData = transactions.length > 0;
+  const hasData = filteredTransactions.length > 0;
 
   return (
     <motion.div
@@ -43,7 +43,7 @@ const SpendingChart = () => {
       className="glass-card rounded-2xl p-5"
     >
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-sm font-semibold text-foreground">Income vs Expense</h3>
+        <h3 className="text-sm font-semibold text-foreground">Income vs Expense · {dateRange.label}</h3>
         {!hasData && <span className="text-xs text-muted-foreground">No data yet</span>}
       </div>
       <div className="h-44">
@@ -71,10 +71,10 @@ const SpendingChart = () => {
 
 // Spending by Category ডোন্ট চার্ট (রিয়েল খরচের উপর ভিত্তি করে)
 export const CategoryChart = () => {
-  const { transactions, cs } = useAppData();
+  const { filteredTransactions, dateRange, cs } = useAppData();
 
   const categorySpending = useMemo(() => {
-    const expenses = transactions.filter(t => t.type === 'expense');
+    const expenses = filteredTransactions.filter(t => t.type === 'expense');
     if (expenses.length === 0) return [];
 
     const map = new Map<string, number>();
@@ -92,7 +92,7 @@ export const CategoryChart = () => {
         };
       })
       .sort((a, b) => b.value - a.value);
-  }, [transactions]);
+  }, [filteredTransactions]);
 
   const hasExpenses = categorySpending.length > 0;
 
@@ -103,7 +103,7 @@ export const CategoryChart = () => {
       transition={{ delay: 0.15 }}
       className="glass-card rounded-2xl p-5"
     >
-      <h3 className="text-sm font-semibold text-foreground mb-4">Spending by Category</h3>
+      <h3 className="text-sm font-semibold text-foreground mb-4">Spending by Category · {dateRange.label}</h3>
 
       {!hasExpenses ? (
         <div className="h-44 flex flex-col items-center justify-center text-center p-4">

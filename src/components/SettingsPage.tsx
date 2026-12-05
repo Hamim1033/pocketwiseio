@@ -35,7 +35,12 @@ const SettingsPage = () => {
     const data = {
       transactions: JSON.parse(localStorage.getItem('sw_transactions') || '[]'),
       budgets: JSON.parse(localStorage.getItem('sw_budgets') || '[]'),
+      accounts: JSON.parse(localStorage.getItem('sw_accounts') || '[]'),
+      transfers: JSON.parse(localStorage.getItem('sw_transfers') || '[]'),
+      loans: JSON.parse(localStorage.getItem('sw_loans') || '[]'),
+      bills: JSON.parse(localStorage.getItem('sw_bills') || '[]'),
       goals: JSON.parse(localStorage.getItem('sw_goals') || '[]'),
+      goalContributions: JSON.parse(localStorage.getItem('sw_goal_contributions') || '[]'),
       settings: JSON.parse(localStorage.getItem('sw_settings') || '{}'),
     };
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
@@ -61,7 +66,12 @@ const SettingsPage = () => {
           const data = JSON.parse(ev.target?.result as string);
           if (data.transactions) localStorage.setItem('sw_transactions', JSON.stringify(data.transactions));
           if (data.budgets) localStorage.setItem('sw_budgets', JSON.stringify(data.budgets));
+          if (data.accounts) localStorage.setItem('sw_accounts', JSON.stringify(data.accounts));
+          if (data.transfers) localStorage.setItem('sw_transfers', JSON.stringify(data.transfers));
+          if (data.loans) localStorage.setItem('sw_loans', JSON.stringify(data.loans));
+          if (data.bills) localStorage.setItem('sw_bills', JSON.stringify(data.bills));
           if (data.goals) localStorage.setItem('sw_goals', JSON.stringify(data.goals));
+          if (data.goalContributions) localStorage.setItem('sw_goal_contributions', JSON.stringify(data.goalContributions));
           if (data.settings) localStorage.setItem('sw_settings', JSON.stringify(data.settings));
           toast.success('Data imported! Refreshing...');
           setTimeout(() => window.location.reload(), 1000);

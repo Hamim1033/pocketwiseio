@@ -9,7 +9,7 @@ export const toISO = (d: Date): string => {
 
 export const todayISO = (): string => toISO(new Date());
 
-const addDays = (iso: string, days: number): string => {
+export const addDays = (iso: string, days: number): string => {
   const [y, m, d] = iso.split('-').map(Number);
   const date = new Date(y, m - 1, d);
   date.setDate(date.getDate() + days);

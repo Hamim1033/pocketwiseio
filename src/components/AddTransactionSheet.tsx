@@ -15,7 +15,7 @@ type Props = {
 };
 
 const AddTransactionSheet = ({ open, onClose, editTransaction }: Props) => {
-  const { addTransaction, updateTransaction, cs } = useAppData();
+  const { addTransaction, updateTransaction, accounts, cs } = useAppData();
 
   // Load last-used preferences from localStorage
   const getLastCategory = (type: TransactionType) => localStorage.getItem('sw_last_category_' + type) || '';
@@ -270,15 +270,15 @@ const AddTransactionSheet = ({ open, onClose, editTransaction }: Props) => {
             <div className="mb-5">
               <label className="text-xs font-medium text-muted-foreground mb-2 block">Account</label>
               <div className="flex flex-wrap gap-2">
-                {['Cash', 'Bank Account', 'Credit Card', 'Digital Wallet'].map(a => (
+                {accounts.map(a => (
                   <button
-                    key={a}
-                    onClick={() => setAccount(a)}
+                    key={a.id}
+                    onClick={() => setAccount(a.name)}
                     className={`px-3 py-2 rounded-lg text-xs font-medium transition-all ${
-                      account === a ? 'bg-primary text-primary-foreground' : 'bg-secondary text-muted-foreground'
+                      account === a.name ? 'bg-primary text-primary-foreground' : 'bg-secondary text-muted-foreground'
                     }`}
                   >
-                    {a}
+                    {a.icon} {a.name}
                   </button>
                 ))}
               </div>

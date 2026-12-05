@@ -3,9 +3,8 @@ import { motion } from 'framer-motion';
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip } from 'recharts';
 import { Download } from 'lucide-react';
 import { useAppData } from '@/contexts/AppContext';
-import { DateRangeFilter } from '@/components/DateRangeFilter';
+import DateRangeFilter from '@/components/DateRangeFilter';
 import { categories } from '@/lib/mock-data';
-import { toISO } from '@/lib/dateRange';
 import { toast } from 'sonner';
 
 const ReportsPage = () => {

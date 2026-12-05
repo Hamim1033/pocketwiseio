@@ -14,6 +14,354 @@ export type Database = {
   }
   public: {
     Tables: {
+      account_transfers: {
+        Row: {
+          amount: number
+          created_at: string
+          from_account_id: string
+          id: string
+          note: string | null
+          to_account_id: string
+          transfer_date: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          created_at?: string
+          from_account_id: string
+          id?: string
+          note?: string | null
+          to_account_id: string
+          transfer_date: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          from_account_id?: string
+          id?: string
+          note?: string | null
+          to_account_id?: string
+          transfer_date?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "account_transfers_from_account_id_fkey"
+            columns: ["from_account_id"]
+            isOneToOne: false
+            referencedRelation: "financial_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "account_transfers_to_account_id_fkey"
+            columns: ["to_account_id"]
+            isOneToOne: false
+            referencedRelation: "financial_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bills: {
+        Row: {
+          account_name: string
+          active: boolean
+          amount: number
+          anchor_date: string
+          category: string
+          category_icon: string
+          created_at: string
+          frequency: string
+          icon: string
+          id: string
+          last_paid_date: string | null
+          name: string
+          remind_days_before: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_name?: string
+          active?: boolean
+          amount: number
+          anchor_date: string
+          category: string
+          category_icon?: string
+          created_at?: string
+          frequency?: string
+          icon?: string
+          id?: string
+          last_paid_date?: string | null
+          name: string
+          remind_days_before?: number
+          user_id: string
+        }
+        Update: {
+          account_name?: string
+          active?: boolean
+          amount?: number
+          anchor_date?: string
+          category?: string
+          category_icon?: string
+          created_at?: string
+          frequency?: string
+          icon?: string
+          id?: string
+          last_paid_date?: string | null
+          name?: string
+          remind_days_before?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      budgets: {
+        Row: {
+          budget_limit: number
+          category: string
+          category_icon: string
+          created_at: string
+          id: string
+          period: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          budget_limit: number
+          category: string
+          category_icon?: string
+          created_at?: string
+          id?: string
+          period?: string
+          user_id: string
+        }
+        Update: {
+          budget_limit?: number
+          category?: string
+          category_icon?: string
+          created_at?: string
+          id?: string
+          period?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      financial_accounts: {
+        Row: {
+          created_at: string
+          icon: string
+          id: string
+          kind: string
+          name: string
+          starting_balance: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          icon?: string
+          id?: string
+          kind?: string
+          name: string
+          starting_balance?: number
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          icon?: string
+          id?: string
+          kind?: string
+          name?: string
+          starting_balance?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      financial_goals: {
+        Row: {
+          color: string
+          created_at: string
+          deadline: string
+          icon: string
+          id: string
+          name: string
+          saved_amount: number
+          target_amount: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          color?: string
+          created_at?: string
+          deadline: string
+          icon?: string
+          id?: string
+          name: string
+          saved_amount?: number
+          target_amount: number
+          user_id: string
+        }
+        Update: {
+          color?: string
+          created_at?: string
+          deadline?: string
+          icon?: string
+          id?: string
+          name?: string
+          saved_amount?: number
+          target_amount?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      goal_contributions: {
+        Row: {
+          amount: number
+          contribution_date: string
+          created_at: string
+          goal_id: string
+          id: string
+          note: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          contribution_date: string
+          created_at?: string
+          goal_id: string
+          id?: string
+          note?: string | null
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          contribution_date?: string
+          created_at?: string
+          goal_id?: string
+          id?: string
+          note?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "goal_contributions_goal_id_fkey"
+            columns: ["goal_id"]
+            isOneToOne: false
+            referencedRelation: "financial_goals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      loan_payments: {
+        Row: {
+          account_id: string | null
+          amount: number
+          created_at: string
+          id: string
+          loan_id: string
+          note: string | null
+          payment_date: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_id?: string | null
+          amount: number
+          created_at?: string
+          id?: string
+          loan_id: string
+          note?: string | null
+          payment_date: string
+          user_id: string
+        }
+        Update: {
+          account_id?: string | null
+          amount?: number
+          created_at?: string
+          id?: string
+          loan_id?: string
+          note?: string | null
+          payment_date?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "loan_payments_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "financial_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "loan_payments_loan_id_fkey"
+            columns: ["loan_id"]
+            isOneToOne: false
+            referencedRelation: "loans"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      loans: {
+        Row: {
+          account_id: string | null
+          created_at: string
+          direction: string
+          due_date: string
+          id: string
+          installment_amount: number | null
+          interest_rate: number
+          label: string
+          notes: string | null
+          person: string
+          principal: number
+          settled_at: string | null
+          start_date: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_id?: string | null
+          created_at?: string
+          direction: string
+          due_date: string
+          id?: string
+          installment_amount?: number | null
+          interest_rate?: number
+          label?: string
+          notes?: string | null
+          person: string
+          principal: number
+          settled_at?: string | null
+          start_date: string
+          user_id: string
+        }
+        Update: {
+          account_id?: string | null
+          created_at?: string
+          direction?: string
+          due_date?: string
+          id?: string
+          installment_amount?: number | null
+          interest_rate?: number
+          label?: string
+          notes?: string | null
+          person?: string
+          principal?: number
+          settled_at?: string | null
+          start_date?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "loans_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "financial_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string
@@ -39,6 +387,69 @@ export type Database = {
         }
         Relationships: []
       }
+      transactions: {
+        Row: {
+          account_id: string | null
+          account_name: string
+          amount: number
+          category: string
+          category_icon: string
+          created_at: string
+          description: string
+          id: string
+          is_recurring: boolean
+          notes: string | null
+          recurring_interval: string | null
+          tags: string[] | null
+          tx_date: string
+          type: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_id?: string | null
+          account_name?: string
+          amount: number
+          category: string
+          category_icon?: string
+          created_at?: string
+          description?: string
+          id?: string
+          is_recurring?: boolean
+          notes?: string | null
+          recurring_interval?: string | null
+          tags?: string[] | null
+          tx_date: string
+          type: string
+          user_id: string
+        }
+        Update: {
+          account_id?: string | null
+          account_name?: string
+          amount?: number
+          category?: string
+          category_icon?: string
+          created_at?: string
+          description?: string
+          id?: string
+          is_recurring?: boolean
+          notes?: string | null
+          recurring_interval?: string | null
+          tags?: string[] | null
+          tx_date?: string
+          type?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "transactions_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "financial_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_activity: {
         Row: {
           action: string
@@ -60,6 +471,46 @@ export type Database = {
           created_at?: string
           id?: string
           metadata?: Json | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_notifications: {
+        Row: {
+          category: string
+          created_at: string
+          dedupe_key: string | null
+          id: string
+          is_read: boolean
+          link: string | null
+          message: string
+          priority: string
+          title: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          category?: string
+          created_at?: string
+          dedupe_key?: string | null
+          id?: string
+          is_read?: boolean
+          link?: string | null
+          message: string
+          priority?: string
+          title: string
+          user_id: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          dedupe_key?: string | null
+          id?: string
+          is_read?: boolean
+          link?: string | null
+          message?: string
+          priority?: string
+          title?: string
           user_id?: string
         }
         Relationships: []

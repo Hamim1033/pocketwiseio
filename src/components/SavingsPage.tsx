@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, PiggyBank, X } from 'lucide-react';
 import { useAppData } from '@/contexts/AppContext';
 import { Progress } from '@/components/ui/progress';

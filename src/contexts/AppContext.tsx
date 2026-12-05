@@ -248,8 +248,24 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
   }, [budgets, settings.budgetAlerts]);
 
   const addTransaction = (t: Omit<Transaction, 'id'>) => {
-    const newT = { ...t, id: Date.now().toString() + Math.random().toString(36).slice(2, 6) };
-    setTransactions(prev => [newT, ...prev]);
+    const nowMs = Date.now();
+    setTransactions(prev => {
+      const dup = prev[0];
+      if (
+        dup &&
+        dup.type === t.type &&
+        dup.amount === t.amount &&
+        dup.category === t.category &&
+        dup.description === t.description &&
+        dup.date === t.date &&
+        dup.account === t.account &&
+        nowMs - Number(dup.id.slice(0, 13)) < 2500
+      ) {
+        return prev;
+      }
+      const newT = { ...t, id: nowMs.toString() + Math.random().toString(36).slice(2, 6) };
+      return [newT, ...prev];
+    });
     // Save last-used preferences
     localStorage.setItem('sw_last_category_' + t.type, t.category);
     localStorage.setItem('sw_last_account', t.account);
@@ -476,7 +492,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
       dateRange, setDatePreset, setCustomDateRange, filteredTransactions,
       accountBalances, totalBalance, totalIncome, totalExpense,
       rangeIncome, rangeExpense, rangeNet, totalSavings, outstandingLoans, upcomingPayments,
-      dismissedInsights, dismissInsight,
+      dismissedInsights, dismissInsight, t, cs,
       isLocked, unlock, setPin, removePin, hasPin,
     }}>
       {children}

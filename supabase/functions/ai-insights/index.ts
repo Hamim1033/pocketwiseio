@@ -1,22 +1,47 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { z } from "npm:zod@3.24.2";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
-};
+const RequestSchema = z.object({
+  transactions: z.array(z.object({
+    type: z.enum(["income", "expense"]),
+    amount: z.number().positive(),
+    category: z.string().min(1).max(100),
+    description: z.string().max(200).optional().default(""),
+    date: z.string().min(4).max(30),
+  })).max(100),
+  dateRangeLabel: z.string().max(80).optional(),
+  budgets: z.array(z.object({ category: z.string(), limit: z.number(), spent: z.number() })).max(30).optional(),
+  loans: z.array(z.object({ direction: z.string(), person: z.string(), remaining: z.number(), dueDate: z.string() })).max(30).optional(),
+  goals: z.array(z.object({ name: z.string(), savedAmount: z.number(), targetAmount: z.number(), deadline: z.string() })).max(30).optional(),
+});
 
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
-    const { transactions } = await req.json();
+    const raw = await req.json();
+    const parsed = RequestSchema.safeParse(raw);
+    if (!parsed.success) {
+      return new Response(JSON.stringify({ error: "Invalid request payload", details: parsed.error.flatten().fieldErrors }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    const { transactions, dateRangeLabel, budgets, loans, goals } = parsed.data;
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
 
     const summary = transactions
-      .map((t: any) => `${t.type}: $${t.amount} - ${t.category} (${t.description}) on ${t.date}`)
+      .map((t) => `${t.type}: ${t.amount} - ${t.category} (${t.description}) on ${t.date}`)
       .join("\n");
+    const contextParts = [
+      dateRangeLabel ? `Selected period: ${dateRangeLabel}` : "",
+      summary ? `Transactions:\n${summary}` : "Transactions: none",
+      budgets?.length ? `Budgets:\n${budgets.map(b => `${b.category}: spent ${b.spent} of ${b.limit}`).join("\n")}` : "",
+      loans?.length ? `Active Loans:\n${loans.map(l => `${l.direction} (${l.person}): ${l.remaining} remaining, due ${l.dueDate}`).join("\n")}` : "",
+      goals?.length ? `Goals:\n${goals.map(g => `${g.name}: ${g.savedAmount}/${g.targetAmount}, deadline ${g.deadline}`).join("\n")}` : "",
+    ].filter(Boolean).join("\n\n");
 
     const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
@@ -34,11 +59,11 @@ serve(async (req) => {
 - "title": a short catchy title (3-5 words)
 - "text": a concise actionable insight (1-2 sentences, max 120 chars)
 
-Return ONLY a JSON array of 3 objects. No markdown, no explanation.`,
+Use ONLY the actual numbers provided by the user. Never fabricate transactions, balances, or history. Return ONLY a JSON array of 3 objects. No markdown, no explanation.`,
           },
           {
             role: "user",
-            content: `Here are my recent transactions:\n${summary}`,
+            content: `Here is my financial snapshot:\n${contextParts}`,
           },
         ],
         tools: [

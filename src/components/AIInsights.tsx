@@ -3,6 +3,8 @@ import { motion } from 'framer-motion';
 import { Sparkles, TrendingDown, Lightbulb, RefreshCw, Loader2 } from 'lucide-react';
 import { useAppData } from '@/contexts/AppContext';
 import { supabase } from '@/integrations/supabase/client';
+import { generateInsights } from '@/lib/insights';
+import { loanRemaining } from '@/lib/finance';
 import { toast } from 'sonner';
 
 type Insight = {
@@ -24,12 +26,23 @@ const styleMap = {
 };
 
 const AIInsights = () => {
-  const { transactions } = useAppData();
+  const { filteredTransactions, transactions, budgets, loans, bills, goals, dateRange, cs } = useAppData();
   const [insights, setInsights] = useState<Insight[]>([]);
   const [loading, setLoading] = useState(false);
 
+  const fallbackFromRules = (): Insight[] =>
+    generateInsights({
+      transactions, budgets, loans, bills, goals,
+      range: { start: dateRange.start, end: dateRange.end, prevStart: dateRange.prevStart, prevEnd: dateRange.prevEnd, label: dateRange.label },
+      cs,
+    }).slice(0, 3).map(r => ({
+      type: r.priority === 'high' ? 'alert' : r.category === 'savings' ? 'tip' : 'prediction',
+      title: r.title,
+      text: r.explanation,
+    }));
+
   const fetchInsights = async () => {
-    if (transactions.length === 0) {
+    if (filteredTransactions.length === 0) {
       setInsights([]);
       return;
     }
@@ -37,31 +50,42 @@ const AIInsights = () => {
     setLoading(true);
     try {
       const { data, error } = await supabase.functions.invoke('ai-insights', {
-        body: { transactions: transactions.slice(0, 20) },
+        body: {
+          transactions: filteredTransactions.slice(0, 20).map(t => ({
+            type: t.type, amount: t.amount, category: t.category, description: t.description, date: t.date,
+          })),
+          dateRangeLabel: dateRange.label,
+          budgets: budgets.map(b => ({ category: b.category, limit: b.limit, spent: b.spent })),
+          loans: loans.filter(l => !l.settledAt).map(l => ({ direction: l.direction, person: l.person, remaining: loanRemaining(l), dueDate: l.dueDate })),
+          goals: goals.map(g => ({ name: g.name, savedAmount: g.savedAmount, targetAmount: g.targetAmount, deadline: g.deadline })),
+        },
       });
 
       if (error) throw error;
       if (data?.insights && Array.isArray(data.insights) && data.insights.length > 0) {
         setInsights(data.insights.slice(0, 3));
+      } else {
+        setInsights(fallbackFromRules());
       }
     } catch (err: any) {
       console.error('AI insights error:', err);
-      toast.error('Could not fetch AI insights');
+      setInsights(fallbackFromRules());
+      toast.info('Showing deterministic insights (AI service unavailable)');
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    if (transactions.length > 0) {
+    if (filteredTransactions.length > 0) {
       fetchInsights();
     } else {
       setInsights([]);
     }
-  }, [transactions.length]);
+  }, [filteredTransactions.length, dateRange.start, dateRange.end]);
 
   // নতুন ইউজার বা লেনদেন না থাকলে ক্লিন ফাঁকা স্টেট দেখাবে
-  if (transactions.length === 0) {
+  if (filteredTransactions.length === 0) {
     return (
       <div className="glass-card rounded-xl p-5 text-center">
         <div className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto mb-2">

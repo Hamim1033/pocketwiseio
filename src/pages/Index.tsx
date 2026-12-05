@@ -109,7 +109,7 @@ const AppContent = () => {
       {/* Header */}
       <header className="flex items-center justify-between px-5 pt-5 pb-3">
         <div className="flex items-center gap-2.5">
-          {page === 'settings' ? (
+          {['settings', 'loans', 'bills', 'savings', 'accounts', 'reports', 'insights'].includes(page) ? (
             <button
               onClick={goBack}
               className="w-9 h-9 rounded-xl bg-secondary flex items-center justify-center"
@@ -123,8 +123,8 @@ const AppContent = () => {
             </>
           )}
           <div>
-            <p className="text-xs text-muted-foreground">{t('welcome')}</p>
-            <p className="text-sm font-bold text-foreground">{settings.profileName}</p>
+            <p className="text-xs text-muted-foreground">{page === 'home' ? t('welcome') : 'SpendWise'}</p>
+            <p className="text-sm font-bold text-foreground">{page === 'home' ? settings.profileName : (subtitlePages[page] || settings.profileName)}</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -220,6 +220,31 @@ const AppContent = () => {
               )}
             </div>
 
+            {/* Financial Goals Progress */}
+            {goals.length > 0 && (
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <h3 className="text-sm font-semibold text-foreground">Financial Goals Progress</h3>
+                  <button onClick={() => navigateTo('goals')} className="text-xs text-primary font-medium">{t('seeAll')}</button>
+                </div>
+                <div className="space-y-2">
+                  {goals.slice(0, 3).map(g => {
+                    const pct = g.targetAmount > 0 ? Math.min((g.savedAmount / g.targetAmount) * 100, 100) : 0;
+                    return (
+                      <button key={g.id} onClick={() => navigateTo('goals')} className="w-full glass-card rounded-xl p-3 text-left">
+                        <div className="flex items-center justify-between text-xs mb-1.5">
+                          <span className="font-medium text-foreground">{g.icon} {g.name}</span>
+                          <span className="font-semibold text-primary">{Math.round(pct)}%</span>
+                        </div>
+                        <Progress value={pct} className="h-1.5 [&>div]:bg-primary" />
+                        <p className="text-[10px] text-muted-foreground mt-1">{settings.currencySymbol}{g.savedAmount.toLocaleString()} / {settings.currencySymbol}{g.targetAmount.toLocaleString()}</p>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
             {/* AI insights */}
             <div>
               <div className="flex items-center justify-between mb-3">
@@ -258,7 +283,7 @@ const AppContent = () => {
                   {t('seeAll')}
                 </button>
               </div>
-              <TransactionList limit={5} onEdit={handleEdit} />
+              <TransactionList limit={5} onEdit={handleEdit} dateFiltered />
             </div>
           </>
         )}
