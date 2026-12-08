@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, Trash2, X, DollarSign } from 'lucide-react';
+import { Plus, Trash2, X, DollarSign, Check, Target } from 'lucide-react';
 import { useAppData } from '@/contexts/AppContext';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
+import FinanceIcon from '@/components/FinanceIcon';
 
 const GoalsPage = () => {
   const { goals, addGoal, deleteGoal, addSavingsToGoal, cs, t } = useAppData();
@@ -14,10 +15,10 @@ const GoalsPage = () => {
   const [name, setName] = useState('');
   const [targetAmount, setTargetAmount] = useState('');
   const [deadline, setDeadline] = useState('');
-  const [icon, setIcon] = useState('🎯');
+  const [icon, setIcon] = useState('target');
   const [savingsAmount, setSavingsAmount] = useState('');
 
-  const icons = ['🎯', '🏠', '✈️', '💻', '🚗', '📱', '🛡️', '💰', '🎓', '💍', '🏋️', '📚'];
+  const icons = ['target', 'house', 'plane', 'laptop', 'car-front', 'smartphone', 'shield-check', 'wallet', 'graduation-cap', 'gem', 'dumbbell', 'book-open'];
 
   const handleAddGoal = () => {
     if (!name.trim()) { toast.error('Enter a goal name'); return; }
@@ -35,7 +36,7 @@ const GoalsPage = () => {
     setName('');
     setTargetAmount('');
     setDeadline('');
-    setIcon('🎯');
+    setIcon('target');
     setShowAdd(false);
   };
 
@@ -73,7 +74,7 @@ const GoalsPage = () => {
           >
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <span className="text-2xl">{g.icon}</span>
+                <FinanceIcon icon={g.icon} className="w-6 h-6 text-primary" />
                 <div>
                   <p className="text-sm font-semibold text-foreground">{g.name}</p>
                   <p className="text-xs text-muted-foreground">{daysLeft} days left</p>
@@ -99,14 +100,14 @@ const GoalsPage = () => {
               <span className={`font-semibold ${isComplete ? 'text-income' : 'text-primary'}`}>{Math.round(pct)}%</span>
             </div>
             <Progress value={pct} className={`h-2.5 ${isComplete ? '[&>div]:bg-income' : '[&>div]:bg-primary'}`} />
-            {isComplete && <p className="text-xs text-income mt-1.5 font-medium">🎉 Goal achieved!</p>}
+            {isComplete && <p className="text-xs text-income mt-1.5 font-medium flex items-center gap-1"><Check className="w-3.5 h-3.5" />Goal achieved!</p>}
           </motion.div>
         );
       })}
 
       {goals.length === 0 && (
         <div className="glass-card rounded-2xl p-8 text-center">
-          <p className="text-4xl mb-3">🎯</p>
+          <Target className="w-9 h-9 text-muted-foreground/50 mx-auto mb-3" />
           <p className="text-sm font-semibold text-foreground mb-1">No Goals Yet</p>
           <p className="text-xs text-muted-foreground">Set your first savings goal and start tracking</p>
         </div>
@@ -136,9 +137,9 @@ const GoalsPage = () => {
                     <button
                       key={ic}
                       onClick={() => setIcon(ic)}
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center text-xl transition-all ${icon === ic ? 'bg-primary shadow-md scale-110' : 'bg-secondary'}`}
+                      className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all ${icon === ic ? 'bg-primary text-primary-foreground shadow-md scale-110' : 'bg-secondary text-muted-foreground'}`}
                     >
-                      {ic}
+                      <FinanceIcon icon={ic} className="w-5 h-5" />
                     </button>
                   ))}
                 </div>

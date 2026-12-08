@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, X, Trash2, Edit2, CalendarClock } from 'lucide-react';
+import { Plus, X, Trash2, Edit2, CalendarClock, Receipt } from 'lucide-react';
 import { useAppData } from '@/contexts/AppContext';
 import { Input } from '@/components/ui/input';
 import { Bill, BillFrequency } from '@/lib/types';
@@ -8,6 +8,7 @@ import { billNextDue, billMonthlyCost } from '@/lib/finance';
 import { categories } from '@/lib/mock-data';
 import { daysBetween, todayISO } from '@/lib/dateRange';
 import { toast } from 'sonner';
+import FinanceIcon from '@/components/FinanceIcon';
 
 const expenseCats = categories.filter(c => c.type === 'expense');
 
@@ -44,12 +45,12 @@ const BillsPage = () => {
     const cat = expenseCats.find(c => c.name === category);
     const payload = {
       name: name.trim(),
-      icon: cat?.icon || '📄',
+      icon: cat?.icon || 'receipt',
       amount: amt,
       frequency,
       anchorDate,
       category,
-      categoryIcon: cat?.icon || '📄',
+      categoryIcon: cat?.icon || 'file-text',
       account,
       remindDaysBefore: Math.max(parseInt(remindDays) || 0, 0),
       active: true,
@@ -95,7 +96,7 @@ const BillsPage = () => {
               <motion.div key={b.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="glass-card rounded-xl p-4">
                 <div className="flex items-start justify-between mb-2">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-9 h-9 rounded-lg bg-secondary flex items-center justify-center text-lg">{b.icon}</div>
+                    <div className="w-9 h-9 rounded-lg bg-secondary flex items-center justify-center"><FinanceIcon icon={b.icon} className="w-4 h-4 text-muted-foreground" /></div>
                     <div>
                       <p className="text-sm font-semibold text-foreground">{b.name}</p>
                       <p className="text-[11px] text-muted-foreground">{cs}{b.amount} · {b.frequency} · {b.account}</p>
@@ -123,7 +124,7 @@ const BillsPage = () => {
         </div>
       ) : (
         <div className="glass-card rounded-2xl p-8 text-center">
-          <p className="text-4xl mb-3">📄</p>
+          <Receipt className="w-9 h-9 text-muted-foreground/50 mx-auto mb-3" />
           <p className="text-sm font-semibold text-foreground mb-1">No Bills Yet</p>
           <p className="text-xs text-muted-foreground">Add subscriptions and recurring bills to get reminders before they're due</p>
         </div>
@@ -154,11 +155,11 @@ const BillsPage = () => {
               <Input type="date" value={anchorDate} onChange={e => setAnchorDate(e.target.value)} className="rounded-xl bg-secondary border-0 h-11 mb-4" />
               <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Category</label>
               <select value={category} onChange={e => setCategory(e.target.value)} className="w-full rounded-xl bg-secondary border-0 h-11 px-3 text-sm text-foreground mb-4">
-                {expenseCats.map(c => <option key={c.id} value={c.name}>{c.icon} {c.name}</option>)}
+                {expenseCats.map(c => <option key={c.id} value={c.name}>{c.name}</option>)}
               </select>
               <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Pay From Account</label>
               <select value={account} onChange={e => setAccount(e.target.value)} className="w-full rounded-xl bg-secondary border-0 h-11 px-3 text-sm text-foreground mb-4">
-                {accounts.map(a => <option key={a.id} value={a.name}>{a.icon} {a.name}</option>)}
+                {accounts.map(a => <option key={a.id} value={a.name}>{a.name}</option>)}
               </select>
               <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Remind Days Before</label>
               <Input type="number" value={remindDays} onChange={e => setRemindDays(e.target.value)} min="0" className="rounded-xl bg-secondary border-0 h-11 mb-5" />

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Plus, Trash2, Edit2 } from 'lucide-react';
+import { Plus, Trash2, Edit2, AlertTriangle, PieChart } from 'lucide-react';
 import { useAppData } from '@/contexts/AppContext';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
@@ -9,6 +9,7 @@ import { categories } from '@/lib/mock-data';
 import { AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import { toast } from 'sonner';
+import FinanceIcon from '@/components/FinanceIcon';
 
 const BudgetOverview = () => {
   const { budgets, addBudget, updateBudget, deleteBudget, cs, t } = useAppData();
@@ -39,7 +40,7 @@ const BudgetOverview = () => {
       }
       addBudget({
         category: selectedCategory,
-        categoryIcon: cat?.icon || '📝',
+        categoryIcon: cat?.icon || 'file-text',
         limit: parseFloat(limit),
         spent: 0,
         period: 'monthly',
@@ -100,7 +101,7 @@ const BudgetOverview = () => {
           >
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-2">
-                <span className="text-lg">{b.categoryIcon}</span>
+                <FinanceIcon icon={b.categoryIcon} className="w-5 h-5 text-muted-foreground" />
                 <span className="text-sm font-medium text-foreground">{b.category}</span>
               </div>
               <div className="flex items-center gap-2">
@@ -117,7 +118,7 @@ const BudgetOverview = () => {
             </div>
             <Progress value={pct} className={`h-2 ${isOver ? '[&>div]:bg-expense' : '[&>div]:bg-primary'}`} />
             <p className="text-xs text-muted-foreground mt-1.5">
-              {isOver ? `⚠️ ${t('exceeded')}` : `${cs}${b.limit - b.spent} ${t('remaining')}`}
+              {isOver ? <span className="inline-flex items-center gap-1"><AlertTriangle className="w-3.5 h-3.5 text-expense" />{t('exceeded')}</span> : `${cs}${b.limit - b.spent} ${t('remaining')}`}
             </p>
           </motion.div>
         );
@@ -125,7 +126,7 @@ const BudgetOverview = () => {
 
       {budgets.length === 0 && (
         <div className="glass-card rounded-2xl p-8 text-center">
-          <p className="text-4xl mb-3">📊</p>
+          <PieChart className="w-9 h-9 text-muted-foreground/50 mx-auto mb-3" />
           <p className="text-sm font-semibold text-foreground mb-1">No Budgets Yet</p>
           <p className="text-xs text-muted-foreground">Create your first budget to start tracking</p>
         </div>
@@ -172,7 +173,7 @@ const BudgetOverview = () => {
                             : 'bg-secondary text-muted-foreground'
                         }`}
                       >
-                        <span className="text-lg">{cat.icon}</span>
+                        <FinanceIcon icon={cat.icon} className="w-5 h-5" />
                         <span className="truncate w-full text-center">{cat.name.split(' ')[0]}</span>
                       </button>
                     ))}

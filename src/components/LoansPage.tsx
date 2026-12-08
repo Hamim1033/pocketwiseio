@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, X, Trash2, HandCoins, Handshake } from 'lucide-react';
+import { Plus, X, Trash2, HandCoins, Handshake, Users } from 'lucide-react';
 import { useAppData } from '@/contexts/AppContext';
 import { Progress } from '@/components/ui/progress';
 import { Input } from '@/components/ui/input';
@@ -144,7 +144,7 @@ const LoansPage = () => {
         </div>
       ) : (
         <div className="glass-card rounded-2xl p-8 text-center">
-          <p className="text-4xl mb-3">🤝</p>
+          <Users className="w-9 h-9 text-muted-foreground/50 mx-auto mb-3" />
           <p className="text-sm font-semibold text-foreground mb-1">No Loans Recorded</p>
           <p className="text-xs text-muted-foreground">Track money borrowed or lent, repayments and due dates here</p>
         </div>
@@ -165,10 +165,10 @@ const LoansPage = () => {
               </div>
               <div className="grid grid-cols-2 gap-2 mb-4">
                 <button onClick={() => setDirection('borrowed')} className={`p-3 rounded-xl text-xs font-semibold transition-all ${direction === 'borrowed' ? 'bg-expense text-primary-foreground' : 'bg-secondary text-muted-foreground'}`}>
-                  💸 I Borrowed
+                  <span className="flex items-center justify-center gap-2"><HandCoins className="w-4 h-4" />I Borrowed</span>
                 </button>
                 <button onClick={() => setDirection('lent')} className={`p-3 rounded-xl text-xs font-semibold transition-all ${direction === 'lent' ? 'bg-income text-primary-foreground' : 'bg-secondary text-muted-foreground'}`}>
-                  🤝 I Lent Money
+                  <span className="flex items-center justify-center gap-2"><Handshake className="w-4 h-4" />I Lent Money</span>
                 </button>
               </div>
               <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Lender / Borrower</label>
@@ -190,7 +190,7 @@ const LoansPage = () => {
               <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Linked Account (cash effect)</label>
               <select value={accountId} onChange={e => setAccountId(e.target.value)} className="w-full rounded-xl bg-secondary border-0 h-11 px-3 text-sm text-foreground mb-5">
                 <option value="">None (track balance only)</option>
-                {accounts.map(a => <option key={a.id} value={a.id}>{a.icon} {a.name}</option>)}
+                {accounts.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}
               </select>
               <button onClick={handleAddLoan} className="w-full h-12 rounded-xl gradient-primary text-primary-foreground font-semibold">Add Loan</button>
             </motion.div>

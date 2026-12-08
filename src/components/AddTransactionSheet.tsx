@@ -7,6 +7,7 @@ import { TransactionType, Transaction } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
+import FinanceIcon from '@/components/FinanceIcon';
 
 type Props = {
   open: boolean;
@@ -77,7 +78,7 @@ const AddTransactionSheet = ({ open, onClose, editTransaction }: Props) => {
       amount: parseFloat(amount),
       type,
       category: selectedCategory,
-      categoryIcon: cat?.icon || '📝',
+      categoryIcon: cat?.icon || 'file-text',
       description: description || selectedCategory,
       date,
       account,
@@ -206,7 +207,7 @@ const AddTransactionSheet = ({ open, onClose, editTransaction }: Props) => {
                         : 'bg-secondary text-muted-foreground hover:bg-secondary/80'
                     }`}
                   >
-                    <span className="text-lg">{cat.icon}</span>
+                    <FinanceIcon icon={cat.icon} className="w-5 h-5" />
                     <span className="truncate w-full text-center text-[10px]">{cat.name.split(' ')[0]}</span>
                   </button>
                 ))}
@@ -278,7 +279,7 @@ const AddTransactionSheet = ({ open, onClose, editTransaction }: Props) => {
                       account === a.name ? 'bg-primary text-primary-foreground' : 'bg-secondary text-muted-foreground'
                     }`}
                   >
-                    {a.icon} {a.name}
+                    <span className="mr-1 inline-flex align-middle"><FinanceIcon icon={a.icon} className="w-3.5 h-3.5" /></span> {a.name}
                   </button>
                 ))}
               </div>

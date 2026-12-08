@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
-import { User, Globe, Moon, Sun, Bell, Shield, Database, ChevronRight, Lock, Unlock, UserPlus, LogOut } from 'lucide-react';
+import { User, Globe, Moon, Sun, Bell, Database, ChevronRight, Lock, Unlock, UserPlus, LogOut, type LucideIcon } from 'lucide-react';
 import { useAppData } from '@/contexts/AppContext';
 import { currencies } from '@/lib/currencies';
 import { Input } from '@/components/ui/input';
@@ -8,6 +8,38 @@ import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import PinSetupModal from '@/components/PinSetupModal';
 import AuthModal from '@/components/AuthModal';
+
+const Section = ({ title, children }: { title: string; children: ReactNode }) => (
+  <div className="mb-5">
+    <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2 px-1">{title}</h3>
+    <div className="glass-card rounded-xl overflow-hidden divide-y divide-border/50">{children}</div>
+  </div>
+);
+
+const Row = ({ icon: Icon, label, right, onClick }: { icon: LucideIcon; label: string; right: ReactNode; onClick?: () => void }) => (
+  <div
+    className={`flex items-center justify-between px-4 py-3.5 ${onClick ? 'cursor-pointer hover:bg-secondary/50 active:bg-secondary/70 transition-colors' : ''}`}
+    onClick={onClick}
+  >
+    <div className="flex items-center gap-3">
+      <Icon className="w-4 h-4 text-muted-foreground" />
+      <span className="text-sm font-medium text-foreground">{label}</span>
+    </div>
+    {right}
+  </div>
+);
+
+const Toggle = ({ value, onChange }: { value: boolean; onChange: (v: boolean) => void }) => (
+  <button
+    type="button"
+    role="switch"
+    aria-checked={value}
+    onClick={() => onChange(!value)}
+    className={`w-11 h-6 rounded-full transition-colors ${value ? 'bg-primary' : 'bg-muted'}`}
+  >
+    <div className={`w-5 h-5 rounded-full bg-primary-foreground shadow transition-transform ${value ? 'translate-x-5' : 'translate-x-0.5'}`} />
+  </button>
+);
 
 const SettingsPage = () => {
   const { settings, updateSettings, t, hasPin, setPin, removePin } = useAppData();
@@ -92,37 +124,6 @@ const SettingsPage = () => {
       setShowPinSetup(true);
     }
   };
-
-  const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
-    <div className="mb-5">
-      <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2 px-1">{title}</h3>
-      <div className="glass-card rounded-xl overflow-hidden divide-y divide-border/50">
-        {children}
-      </div>
-    </div>
-  );
-
-  const Row = ({ icon: Icon, label, right, onClick }: { icon: any; label: string; right: React.ReactNode; onClick?: () => void }) => (
-    <div
-      className={`flex items-center justify-between px-4 py-3.5 ${onClick ? 'cursor-pointer hover:bg-secondary/50 active:bg-secondary/70 transition-colors' : ''}`}
-      onClick={onClick}
-    >
-      <div className="flex items-center gap-3">
-        <Icon className="w-4 h-4 text-muted-foreground" />
-        <span className="text-sm font-medium text-foreground">{label}</span>
-      </div>
-      {right}
-    </div>
-  );
-
-  const Toggle = ({ value, onChange }: { value: boolean; onChange: (v: boolean) => void }) => (
-    <button
-      onClick={() => onChange(!value)}
-      className={`w-11 h-6 rounded-full transition-colors ${value ? 'bg-primary' : 'bg-muted'}`}
-    >
-      <div className={`w-5 h-5 rounded-full bg-primary-foreground shadow transition-transform ${value ? 'translate-x-5' : 'translate-x-0.5'}`} />
-    </button>
-  );
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-2">

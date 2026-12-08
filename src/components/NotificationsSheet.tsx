@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Bell, Trash2, CheckCheck, BellRing, AlertTriangle } from 'lucide-react';
+import { X, Bell, Trash2, CheckCheck, BellRing, AlertTriangle, Receipt, Target, Banknote, Sparkles, type LucideIcon } from 'lucide-react';
 import { useAppData } from '@/contexts/AppContext';
 import { NotificationCategory } from '@/lib/types';
 
@@ -25,12 +25,12 @@ const typeStyles: Record<string, string> = {
   general: 'bg-secondary text-muted-foreground',
 };
 
-const typeIcons: Record<string, string> = {
-  budget_alert: '⚠️',
-  bill_reminder: '📄',
-  goal_reminder: '🎯',
-  expense_reminder: '💰',
-  general: '🔔',
+const typeIcons: Record<string, LucideIcon> = {
+  budget_alert: AlertTriangle,
+  bill_reminder: Receipt,
+  goal_reminder: Target,
+  expense_reminder: Banknote,
+  general: Sparkles,
 };
 
 const NotificationsSheet = ({ open, onClose, onNavigate }: Props) => {
@@ -112,8 +112,11 @@ const NotificationsSheet = ({ open, onClose, onNavigate }: Props) => {
                       className={`p-3.5 rounded-xl cursor-pointer transition-all group ${n.read ? 'bg-secondary/50' : 'bg-secondary'}`}
                     >
                       <div className="flex items-start gap-3">
-                        <div className={`w-9 h-9 rounded-lg flex items-center justify-center text-lg flex-shrink-0 ${typeStyles[n.type] || typeStyles.general}`}>
-                          {typeIcons[n.type] || '🔔'}
+                        <div className={`w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 ${typeStyles[n.type] || typeStyles.general}`}>
+                          {(() => {
+                            const Icon = typeIcons[n.type] || Bell;
+                            return <Icon className="w-4 h-4" />;
+                          })()}
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center justify-between gap-2">

@@ -29,6 +29,7 @@ import { AppProvider, useAppData } from '@/contexts/AppContext';
 import { generateInsights } from '@/lib/insights';
 import { Progress } from '@/components/ui/progress';
 import { Transaction } from '@/lib/types';
+import FinanceIcon from '@/components/FinanceIcon';
 
 const StatTile = ({ icon: Icon, label, value, color, onClick }: { icon: any; label: string; value: string; color: string; onClick?: () => void }) => (
   <button onClick={onClick} className="glass-card rounded-xl p-3 text-left active:scale-95 transition-transform">
@@ -204,7 +205,7 @@ const AppContent = () => {
                   {upcomingPayments.map(p => (
                     <button key={p.id} onClick={() => navigateTo(p.page)} className="w-full glass-card rounded-xl p-3 flex items-center justify-between text-left">
                       <div className="flex items-center gap-2.5">
-                        <span className="text-lg">{p.icon}</span>
+                        <FinanceIcon icon={p.icon} className="w-4 h-4 text-muted-foreground" />
                         <div>
                           <p className="text-sm font-medium text-foreground">{p.name}</p>
                           <p className="text-[10px] text-muted-foreground">Due {p.dueDate} · {p.kind === 'bill' ? 'Bill' : 'Loan'}</p>
@@ -233,7 +234,7 @@ const AppContent = () => {
                     return (
                       <button key={g.id} onClick={() => navigateTo('goals')} className="w-full glass-card rounded-xl p-3 text-left">
                         <div className="flex items-center justify-between text-xs mb-1.5">
-                          <span className="font-medium text-foreground">{g.icon} {g.name}</span>
+                          <span className="inline-flex items-center gap-1.5 font-medium text-foreground"><FinanceIcon icon={g.icon} className="w-3.5 h-3.5 text-primary" />{g.name}</span>
                           <span className="font-semibold text-primary">{Math.round(pct)}%</span>
                         </div>
                         <Progress value={pct} className="h-1.5 [&>div]:bg-primary" />

@@ -6,6 +6,7 @@ import { useAppData } from '@/contexts/AppContext';
 import DateRangeFilter from '@/components/DateRangeFilter';
 import { categories } from '@/lib/mock-data';
 import { toast } from 'sonner';
+import FinanceIcon from '@/components/FinanceIcon';
 
 const ReportsPage = () => {
   const { filteredTransactions, dateRange, rangeIncome, rangeExpense, rangeNet, cs } = useAppData();
@@ -113,7 +114,7 @@ const ReportsPage = () => {
               return (
                 <div key={c.name}>
                   <div className="flex items-center justify-between text-xs mb-1">
-                    <span className="text-muted-foreground">{c.icon} {c.name}</span>
+                    <span className="inline-flex items-center gap-1.5 text-muted-foreground"><FinanceIcon icon={c.icon} className="w-3.5 h-3.5" />{c.name}</span>
                     <span className="font-medium text-foreground">{cs}{c.value.toLocaleString()} · {pct}%</span>
                   </div>
                   <div className="h-2 rounded-full bg-secondary overflow-hidden">

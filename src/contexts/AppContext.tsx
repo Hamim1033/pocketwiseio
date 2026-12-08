@@ -104,10 +104,10 @@ const loadState = <T,>(key: string, fallback: T): T => {
 };
 
 const defaultAccounts: Account[] = [
-  { id: '1', name: 'Cash', type: 'cash', balance: 0, icon: '💵' },
-  { id: '2', name: 'Bank Account', type: 'bank', balance: 0, icon: '🏦' },
-  { id: '3', name: 'Credit Card', type: 'credit', balance: 0, icon: '💳' },
-  { id: '4', name: 'Digital Wallet', type: 'wallet', balance: 0, icon: '📱' },
+  { id: '1', name: 'Cash', type: 'cash', balance: 0, icon: 'banknote' },
+  { id: '2', name: 'Bank Account', type: 'bank', balance: 0, icon: 'landmark' },
+  { id: '3', name: 'Credit Card', type: 'credit', balance: 0, icon: 'credit-card' },
+  { id: '4', name: 'Digital Wallet', type: 'wallet', balance: 0, icon: 'smartphone' },
 ];
 
 export const AppProvider = ({ children }: { children: ReactNode }) => {
@@ -218,7 +218,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     });
     loans.filter(l => !l.settledAt).forEach(l => {
       if (loanRemaining(l, now) > 0 && daysBetween(todayISO(), l.dueDate) <= 30) {
-        items.push({ id: `loan_${l.id}`, name: `${l.label || 'Loan'} · ${l.person}`, icon: l.direction === 'borrowed' ? '💸' : '🤝', amount: loanRemaining(l, now), dueDate: l.dueDate, kind: 'loan', page: 'loans' });
+        items.push({ id: `loan_${l.id}`, name: `${l.label || 'Loan'} · ${l.person}`, icon: l.direction === 'borrowed' ? 'hand-coins' : 'handshake', amount: loanRemaining(l, now), dueDate: l.dueDate, kind: 'loan', page: 'loans' });
       }
     });
     return items.sort((a, b) => a.dueDate.localeCompare(b.dueDate)).slice(0, 6);

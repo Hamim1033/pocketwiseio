@@ -1,6 +1,6 @@
 export const translations = {
   en: {
-    welcome: 'Welcome back 👋',
+    welcome: 'Welcome back',
     totalBalance: 'Total Balance',
     income: 'Income',
     expense: 'Expense',
@@ -12,7 +12,7 @@ export const translations = {
     addTransaction: 'Add Transaction',
     recentTransactions: 'Recent Transactions',
     seeAll: 'See all',
-    aiInsights: 'AI Insights ✨',
+    aiInsights: 'AI Insights',
     premium: 'Premium',
     allTransactions: 'All Transactions',
     budgetTracker: 'Budget Tracker',
@@ -61,7 +61,7 @@ export const translations = {
     startFreeTrial: 'Start Free Trial',
   },
   bn: {
-    welcome: 'স্বাগতম 👋',
+    welcome: 'স্বাগতম',
     totalBalance: 'মোট ব্যালেন্স',
     income: 'আয়',
     expense: 'ব্যয়',
@@ -73,7 +73,7 @@ export const translations = {
     addTransaction: 'লেনদেন যোগ করুন',
     recentTransactions: 'সাম্প্রতিক লেনদেন',
     seeAll: 'সব দেখুন',
-    aiInsights: 'AI ইনসাইটস ✨',
+    aiInsights: 'AI ইনসাইটস',
     premium: 'প্রিমিয়াম',
     allTransactions: 'সব লেনদেন',
     budgetTracker: 'বাজেট ট্র্যাকার',

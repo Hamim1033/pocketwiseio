@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Trash2, Edit2, RotateCcw } from 'lucide-react';
+import { Trash2, Edit2, RotateCcw, FileText } from 'lucide-react';
 import { useAppData } from '@/contexts/AppContext';
 import { Transaction } from '@/lib/types';
+import FinanceIcon from '@/components/FinanceIcon';
 
 type Props = {
   limit?: number;
@@ -56,7 +57,7 @@ const TransactionList = ({ limit, dateFiltered, filter, onEdit }: Props) => {
   if (items.length === 0) {
     return (
       <div className="glass-card rounded-2xl p-8 text-center">
-        <p className="text-3xl mb-2">📭</p>
+        <FileText className="w-8 h-8 text-muted-foreground/50 mx-auto mb-2" />
         <p className="text-sm text-muted-foreground">No transactions found</p>
       </div>
     );
@@ -98,7 +99,7 @@ const TransactionList = ({ limit, dateFiltered, filter, onEdit }: Props) => {
           >
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center text-lg">
-                {t.categoryIcon}
+                <FinanceIcon icon={t.categoryIcon} className="w-5 h-5 text-muted-foreground" />
               </div>
               <div>
                 <p className="text-sm font-medium text-foreground flex items-center gap-1.5">

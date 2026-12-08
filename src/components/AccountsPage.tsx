@@ -6,16 +6,17 @@ import { Input } from '@/components/ui/input';
 import { AccountKind } from '@/lib/types';
 import { formatDateShort, todayISO } from '@/lib/dateRange';
 import { toast } from 'sonner';
+import FinanceIcon from '@/components/FinanceIcon';
 
 const kinds: { value: AccountKind; label: string; icon: string }[] = [
-  { value: 'cash', label: 'Cash', icon: '💵' },
-  { value: 'bank', label: 'Bank', icon: '🏦' },
-  { value: 'bkash', label: 'bKash', icon: '📲' },
-  { value: 'nagad', label: 'Nagad', icon: '🧾' },
-  { value: 'rocket', label: 'Rocket', icon: '🚀' },
-  { value: 'credit', label: 'Credit Card', icon: '💳' },
-  { value: 'wallet', label: 'Wallet', icon: '📱' },
-  { value: 'custom', label: 'Custom', icon: '📁' },
+  { value: 'cash', label: 'Cash', icon: 'banknote' },
+  { value: 'bank', label: 'Bank', icon: 'landmark' },
+  { value: 'bkash', label: 'bKash', icon: 'smartphone' },
+  { value: 'nagad', label: 'Nagad', icon: 'nagad' },
+  { value: 'rocket', label: 'Rocket', icon: 'rocket' },
+  { value: 'credit', label: 'Credit Card', icon: 'credit-card' },
+  { value: 'wallet', label: 'Wallet', icon: 'wallet' },
+  { value: 'custom', label: 'Custom', icon: 'folder' },
 ];
 
 const AccountsPage = () => {
@@ -27,7 +28,7 @@ const AccountsPage = () => {
   const [name, setName] = useState('');
   const [kind, setKind] = useState<AccountKind>('cash');
   const [balance, setBalance] = useState('0');
-  const [icon, setIcon] = useState('💵');
+  const [icon, setIcon] = useState('banknote');
 
   const [fromId, setFromId] = useState(accounts[0]?.id || '');
   const [toId, setToId] = useState(accounts[1]?.id || '');
@@ -35,7 +36,7 @@ const AccountsPage = () => {
   const [trDate, setTrDate] = useState(todayISO());
   const [trNote, setTrNote] = useState('');
 
-  const resetForm = () => { setName(''); setKind('cash'); setBalance('0'); setIcon('💵'); setEditId(null); };
+  const resetForm = () => { setName(''); setKind('cash'); setBalance('0'); setIcon('banknote'); setEditId(null); };
 
   const handleSubmit = () => {
     if (!name.trim()) { toast.error('Enter an account name'); return; }
@@ -80,7 +81,7 @@ const AccountsPage = () => {
         {accounts.map(a => (
           <motion.div key={a.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="glass-card rounded-xl p-4 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center text-lg">{a.icon}</div>
+              <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center"><FinanceIcon icon={a.icon} className="w-5 h-5 text-muted-foreground" /></div>
               <div>
                 <p className="text-sm font-semibold text-foreground">{a.name}</p>
                 <p className="text-[11px] text-muted-foreground capitalize">{a.type} · starts at {cs}{a.balance.toLocaleString()}</p>
@@ -134,7 +135,7 @@ const AccountsPage = () => {
                 {kinds.map(k => (
                   <button key={k.value} onClick={() => { setKind(k.value); setIcon(k.icon); }}
                     className={`flex flex-col items-center gap-1 p-2 rounded-xl text-[10px] transition-all ${kind === k.value ? 'bg-primary text-primary-foreground' : 'bg-secondary text-muted-foreground'}`}>
-                    <span className="text-lg">{k.icon}</span><span>{k.label}</span>
+                    <FinanceIcon icon={k.icon} className="w-5 h-5" /><span>{k.label}</span>
                   </button>
                 ))}
               </div>
@@ -161,11 +162,11 @@ const AccountsPage = () => {
               </div>
               <label className="text-xs font-medium text-muted-foreground mb-1.5 block">From</label>
               <select value={fromId} onChange={e => setFromId(e.target.value)} className="w-full rounded-xl bg-secondary border-0 h-11 px-3 text-sm text-foreground mb-4">
-                {accounts.map(a => <option key={a.id} value={a.id}>{a.icon} {a.name} ({cs}{(accountBalances[a.id] ?? 0).toFixed(2)})</option>)}
+                {accounts.map(a => <option key={a.id} value={a.id}>{a.name} ({cs}{(accountBalances[a.id] ?? 0).toFixed(2)})</option>)}
               </select>
               <label className="text-xs font-medium text-muted-foreground mb-1.5 block">To</label>
               <select value={toId} onChange={e => setToId(e.target.value)} className="w-full rounded-xl bg-secondary border-0 h-11 px-3 text-sm text-foreground mb-4">
-                {accounts.filter(a => a.id !== fromId).map(a => <option key={a.id} value={a.id}>{a.icon} {a.name}</option>)}
+                {accounts.filter(a => a.id !== fromId).map(a => <option key={a.id} value={a.id}>{a.name}</option>)}
               </select>
               <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Amount ({cs})</label>
               <Input type="number" value={trAmount} onChange={e => setTrAmount(e.target.value)} min="0" className="rounded-xl bg-secondary border-0 h-14 text-2xl font-bold mb-4" />

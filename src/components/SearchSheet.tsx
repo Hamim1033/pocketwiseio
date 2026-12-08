@@ -6,6 +6,7 @@ import { categories } from '@/lib/mock-data';
 import { Input } from '@/components/ui/input';
 import TransactionList from '@/components/TransactionList';
 import { Transaction } from '@/lib/types';
+import FinanceIcon from '@/components/FinanceIcon';
 
 type Props = { open: boolean; onClose: () => void; onEdit?: (t: Transaction) => void };
 
@@ -77,7 +78,7 @@ const SearchSheet = ({ open, onClose, onEdit }: Props) => {
                           onClick={() => setFilterCategory(filterCategory === cat.name ? '' : cat.name)}
                           className={`px-2 py-1 rounded-lg text-[10px] font-medium transition-all ${filterCategory === cat.name ? 'bg-primary text-primary-foreground' : 'bg-card text-muted-foreground'}`}
                         >
-                          {cat.icon} {cat.name.split(' ')[0]}
+                          <FinanceIcon icon={cat.icon} className="w-3.5 h-3.5 mr-1 inline-block align-text-bottom" />{cat.name.split(' ')[0]}
                         </button>
                       ))}
                     </div>

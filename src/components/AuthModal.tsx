@@ -29,7 +29,7 @@ const AuthModal = ({ onClose, onSuccess }: Props) => {
     setLoading(true);
     try {
       if (mode === 'signup') {
-        const { error } = await supabase.auth.signUp({
+        const { data, error } = await supabase.auth.signUp({
           email,
           password,
           options: {
@@ -38,7 +38,12 @@ const AuthModal = ({ onClose, onSuccess }: Props) => {
           },
         });
         if (error) throw error;
-        toast.success('Account created! Check your email to verify.');
+        if (data.session) {
+          toast.success('Account created! You are signed in.');
+          onSuccess();
+        } else {
+          toast.success('Account created. You can now sign in with your email and password.');
+        }
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;

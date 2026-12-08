@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, PiggyBank, X } from 'lucide-react';
+import { Plus, PiggyBank, X, Target } from 'lucide-react';
 import { useAppData } from '@/contexts/AppContext';
 import { Progress } from '@/components/ui/progress';
 import { Input } from '@/components/ui/input';
 import { formatDateShort, todayISO } from '@/lib/dateRange';
 import { toast } from 'sonner';
+import FinanceIcon from '@/components/FinanceIcon';
 
 const SavingsPage = () => {
   const { goals, goalContributions, totalSavings, addGoalContribution, cs } = useAppData();
@@ -50,7 +51,7 @@ const SavingsPage = () => {
               <div key={g.id} className="glass-card rounded-xl p-4">
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-2">
-                    <span className="text-lg">{g.icon}</span>
+                    <FinanceIcon icon={g.icon} className="w-5 h-5 text-primary" />
                     <span className="text-sm font-medium text-foreground">{g.name}</span>
                   </div>
                   <span className="text-xs font-semibold text-primary">{Math.round(pct)}%</span>
@@ -63,7 +64,7 @@ const SavingsPage = () => {
         </div>
       ) : (
         <div className="glass-card rounded-2xl p-8 text-center">
-          <p className="text-4xl mb-3">🐷</p>
+          <Target className="w-9 h-9 text-muted-foreground/50 mx-auto mb-3" />
           <p className="text-sm font-semibold text-foreground mb-1">No Savings Goals Yet</p>
           <p className="text-xs text-muted-foreground">Create a goal first, then record savings against it</p>
         </div>
@@ -99,7 +100,7 @@ const SavingsPage = () => {
               <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Goal</label>
               <select value={goalId} onChange={e => setGoalId(e.target.value)} className="w-full rounded-xl bg-secondary border-0 h-11 px-3 text-sm text-foreground mb-4">
                 <option value="">Select a goal…</option>
-                {goals.map(g => <option key={g.id} value={g.id}>{g.icon} {g.name}</option>)}
+                {goals.map(g => <option key={g.id} value={g.id}>{g.name}</option>)}
               </select>
               <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Amount ({cs})</label>
               <Input type="number" value={amount} onChange={e => setAmount(e.target.value)} min="0" className="rounded-xl bg-secondary border-0 h-14 text-2xl font-bold mb-4" />

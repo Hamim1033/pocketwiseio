@@ -150,7 +150,7 @@ const InsightsPage = ({ onNavigate }: Props) => {
           {visible.map(i => <InsightCard key={i.id} insight={i} />)}
           {visible.length === 0 && (
             <div className="glass-card rounded-2xl p-8 text-center">
-              <p className="text-4xl mb-3">✨</p>
+              <Sparkles className="w-9 h-9 text-muted-foreground/50 mx-auto mb-3" />
               <p className="text-sm font-semibold text-foreground mb-1">All caught up</p>
               <p className="text-xs text-muted-foreground">No insights for this period. Add transactions or change the date range.</p>
             </div>

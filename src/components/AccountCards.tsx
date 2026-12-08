@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { useAppData } from '@/contexts/AppContext';
+import FinanceIcon from '@/components/FinanceIcon';
 
 const AccountCards = () => {
   const { accounts, accountBalances, cs } = useAppData();
@@ -17,7 +18,7 @@ const AccountCards = () => {
           className="min-w-[160px] glass-card rounded-xl p-4 flex-shrink-0"
         >
           <div className="flex items-center gap-2 mb-2">
-            <span className="text-lg">{acc.icon}</span>
+            <FinanceIcon icon={acc.icon} className="w-4 h-4 text-muted-foreground" />
             <span className="text-xs font-medium text-muted-foreground truncate">{acc.name}</span>
           </div>
           <p className={`text-lg font-bold ${bal < 0 ? 'text-expense' : 'text-foreground'}`}>
