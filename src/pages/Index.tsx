@@ -148,6 +148,7 @@ const AppContent = () => {
           </button>
           <button
             onClick={() => navigateTo('settings')}
+            aria-label="Settings"
             className={`w-9 h-9 rounded-xl flex items-center justify-center ${page === 'settings' ? 'bg-primary text-primary-foreground' : 'bg-secondary text-muted-foreground'}`}
           >
             <Settings className="w-4 h-4" />

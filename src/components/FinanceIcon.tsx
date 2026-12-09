@@ -4,7 +4,7 @@ import {
   Clapperboard, CreditCard, Dumbbell, FileText, Film, Folder, Gem, Gift,
   GraduationCap, HandCoins, Handshake, HeartPulse, House, Landmark, Laptop,
   Lightbulb, PawPrint, PiggyBank, Plane, Rocket, Scissors, ShieldCheck,
-  ShoppingBag, ShoppingCart, Smartphone, Sparkles, Target, TrendingUp, Trophy,
+  Receipt, ShoppingBag, ShoppingCart, Smartphone, Sparkles, Target, TrendingUp, Trophy,
   Tv, Utensils, Wallet, Zap,
 } from 'lucide-react';
 
@@ -98,8 +98,10 @@ const icons: Record<string, LucideIcon> = {
   '📁': Folder,
   rocket: Rocket,
   '🚀': Rocket,
-  nagad: ReceiptIcon,
-  '🧾': ReceiptIcon,
+  nagad: Receipt,
+  receipt: Receipt,
+  '🧾': Receipt,
+  '📄': FileText,
   target: Target,
   goal: Target,
   '🎯': Target,
@@ -117,10 +119,6 @@ const icons: Record<string, LucideIcon> = {
   sparkles: Sparkles,
   '✨': Sparkles,
 };
-
-function ReceiptIcon(props: Parameters<LucideIcon>[0]) {
-  return <FileText {...props} />;
-}
 
 type Props = {
   icon: string;

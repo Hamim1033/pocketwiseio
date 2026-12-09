@@ -1,0 +1,1 @@
+- Use the shared `FinanceIcon` renderer for finance-category and account icons so current and legacy icon values remain consistent without emoji.

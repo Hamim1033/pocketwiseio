@@ -131,6 +131,7 @@ const SettingsPage = () => {
         <div className="px-4 py-3.5">
           <label className="text-xs text-muted-foreground mb-1 block">Name</label>
           <Input
+            aria-label="Profile name"
             value={settings.profileName}
             onChange={e => updateSettings({ profileName: e.target.value })}
             className="bg-secondary border-0 rounded-lg h-9 text-sm"
@@ -139,6 +140,7 @@ const SettingsPage = () => {
         <div className="px-4 py-3.5">
           <label className="text-xs text-muted-foreground mb-1 block">Email</label>
           <Input
+            aria-label="Profile email"
             value={settings.profileEmail}
             onChange={e => updateSettings({ profileEmail: e.target.value })}
             className="bg-secondary border-0 rounded-lg h-9 text-sm"

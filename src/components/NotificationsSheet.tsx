@@ -99,6 +99,7 @@ const NotificationsSheet = ({ open, onClose, onNavigate }: Props) => {
                 {items.map((n, i) => {
                   const cat = n.category || 'general';
                   const isHigh = n.priority === 'high';
+                  const Icon = typeIcons[n.type] || Bell;
                   return (
                     <motion.div
                       key={n.id}
@@ -113,10 +114,7 @@ const NotificationsSheet = ({ open, onClose, onNavigate }: Props) => {
                     >
                       <div className="flex items-start gap-3">
                         <div className={`w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 ${typeStyles[n.type] || typeStyles.general}`}>
-                          {(() => {
-                            const Icon = typeIcons[n.type] || Bell;
-                            return <Icon className="w-4 h-4" />;
-                          })()}
+                          <Icon className="w-4 h-4" />
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center justify-between gap-2">
