@@ -1,4 +1,4 @@
-- [ ] Replace user-facing emoji with feature-appropriate icons throughout the app.
-- [ ] Fix Settings profile fields losing focus while typing.
-- [ ] Complete email signup with automatic sign-in and saved display name/profile details.
+- [x] Replace user-facing emoji with feature-appropriate icons throughout the app.
+- [x] Fix Settings profile fields losing focus while typing.
+- [x] Complete email signup with automatic sign-in and saved display name/profile details.
 - [ ] Verify the profile form, icon rendering, and signup state; check diagnostics and commit changes.
